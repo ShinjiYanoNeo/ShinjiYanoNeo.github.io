@@ -235,12 +235,14 @@ function fetchWeather() {
 
 // ================= 初始化 =================
 window.onload = function() {
-  preloadImages(images, function() {
-    refreshData();
-    switchBackground();
-    fetchWeather();
-  });
+  // 先做不需要等待的
+  refreshData();
+  fetchWeather();   // ⭐ 先抓天氣
+
+  // 圖片慢慢載就好
+  preloadImages(images); // 不用 callback
 };
+
 </script>
 
 </body>
