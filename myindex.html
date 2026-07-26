@@ -147,16 +147,11 @@ var images = isMobile
   ? ['background_mobile.png']
   : ['background1.png', 'background2.png'];
   
-function preloadImages(urls, callback) {
-  var loadedCount = 0;
-  for (var i = 0; i < urls.length; i++) {
-    var img = new Image();
-    img.src = urls[i];
-    img.onload = function() {
-      loadedCount++;
-      if (loadedCount === urls.length) callback();
-    };
-  }
+function preloadImages(urls) {
+  urls.forEach(function(url) {
+    const img = new Image();
+    img.src = url;
+  });
 }
 
 function switchBackground() {
@@ -186,7 +181,7 @@ function refreshData() {
 }
 
 setInterval(refreshData, 1000);
-setInterval(switchBackground, 1000);
+setInterval(switchBackground, 60000);
 
 // ================= 天氣 =================
 function weatherCodeToIcon(code) {
@@ -248,16 +243,19 @@ function fetchWeather() {
 }
 
 // ================= 初始化 =================
-window.onload = function() {
-  document.body.style.backgroundImage = 'url(' + images[0] + ')';
+window.addEventListener('DOMContentLoaded', function() {
 
-  // 先做不需要等待的
+  // 先顯示文字資料
   refreshData();
-  fetchWeather();   // ⭐ 先抓天氣
+  fetchWeather();
 
-  // 圖片慢慢載就好
-  preloadImages(images); // 不用 callback
-};
+  // 最後才放背景圖片
+  setTimeout(function() {
+    document.body.style.backgroundImage = 'url(' + images[0] + ')';
+    preloadImages(images);
+  }, 500);
+
+});
 
 </script>
 
