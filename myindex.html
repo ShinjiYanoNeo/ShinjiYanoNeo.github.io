@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Time, Countdown & Weather</title>
+<link rel="icon" href="icon_aoi.png">
+<title>白瀬アシスタント</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
 
@@ -12,7 +13,6 @@
 body, html {
   height: 100%;
   margin: 0;
-  background-image: url('background1.png');
   background-size: cover;
   background-position: center;
   font-family: 'Poppins', sans-serif;
@@ -141,8 +141,12 @@ body, html {
 <script>
 // ================= 背景切換 =================
 var currentImage = 1;
-var images = ['background1.png', 'background2.png'];
+var isMobile = window.innerWidth <= 768;
 
+var images = isMobile
+  ? ['background_mobile.png']
+  : ['background1.png', 'background2.png'];
+  
 function preloadImages(urls, callback) {
   var loadedCount = 0;
   for (var i = 0; i < urls.length; i++) {
@@ -156,9 +160,13 @@ function preloadImages(urls, callback) {
 }
 
 function switchBackground() {
+  // 手機只有一張圖，不切換
+  if (images.length === 1) return;
+
   if (Math.random() < 0.15) {
     currentImage = currentImage === 1 ? 2 : 1;
-    document.body.style.backgroundImage = 'url(' + images[currentImage - 1] + ')';
+    document.body.style.backgroundImage =
+      'url(' + images[currentImage - 1] + ')';
   }
 }
 
@@ -241,6 +249,8 @@ function fetchWeather() {
 
 // ================= 初始化 =================
 window.onload = function() {
+  document.body.style.backgroundImage = 'url(' + images[0] + ')';
+
   // 先做不需要等待的
   refreshData();
   fetchWeather();   // ⭐ 先抓天氣
