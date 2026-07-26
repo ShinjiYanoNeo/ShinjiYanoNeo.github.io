@@ -163,11 +163,16 @@ function switchBackground() {
 }
 
 // ================= 時鐘與倒數 =================
+const urlParams = new URLSearchParams(window.location.search);
+const offset = Number(urlParams.get('offset')) || 0;
+
 function refreshData() {
   var ct = new Date();
   var currentTime = ct.toTimeString().split(' ')[0];
-  // +3是偏移時間 
-  var countdown = 179 - ((Math.floor(ct.getTime() / 1000) + 3) % 180);
+
+  var seconds = Math.floor(ct.getTime() / 1000) + offset;
+  var countdown = 180 - ((seconds % 180 + 180) % 180);
+
   document.getElementById('time').innerText = currentTime;
   document.getElementById('countdown').innerText = countdown;
 }
