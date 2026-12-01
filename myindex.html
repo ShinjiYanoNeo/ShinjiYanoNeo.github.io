@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,257 +7,103 @@
 <link rel="icon" href="icon_aoi.png">
 <title>白瀬アシスタント</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
-
-<style>
-body, html {
-  height: 100%;
-  margin: 0;
-  background-size: cover;
-  background-position: center;
-  font-family: 'Poppins', sans-serif;
-  color: #fff;
-  overflow: hidden;
-}
-
-.overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.35);
-  backdrop-filter: blur(3px);
-}
-
-.container {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  text-align: center;
-  padding-top: 60px;
-}
-
-/* 時鐘 */
-#time {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 48px;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-  text-shadow: 0 0 8px rgba(0,0,0,0.6);
-  animation: fadeIn 1s ease-in-out;
-}
-
-/* 倒數 */
-#countdown {
-  font-size: 160px;
-  font-weight: 700;
-  background: linear-gradient(45deg, #ff4d4d, #ffcc00);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 30px rgba(255,0,0,0.5);
-  animation: pulse 1s infinite;
-  margin-bottom: 20px;
-}
-
-/* 今日天氣 */
-.weather-now {
-  margin-bottom: 20px;
-}
-
-.current-temp {
-  font-size: 60px;
-  font-weight: 500;
-}
-
-.current-extra {
-  font-size: 16px;
-  opacity: 0.9;
-}
-
-/* 一週橫向 */
-.weather-week {
-  display: flex;
-  overflow-x: auto;
-  padding: 10px 20px;
-  scrollbar-width: none;
-}
-.weather-week::-webkit-scrollbar {
-  display: none;
-}
-
-/* 七天的格子寬度 */
-.day-item {
-  min-width: 40px;
-}
-
-.day-name {
-  font-size: 14px;
-  margin-bottom: 6px;
-}
-
-.day-icon {
-  font-size: 22px;
-  margin-bottom: 6px;
-}
-
-.day-temp {
-  font-size: 14px;
-}
-
-@media only screen and (max-width: 768px) {
-  #time { font-size: 28px; }
-  #countdown { font-size: 110px; }
-  .current-temp { font-size: 42px; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-</style>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-<div class="overlay"></div>
+  <img
+    class="character-art"
+    src="background_mobile.png"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+  >
 
-<div class="container">
-  <p id="time"></p>
-  <p id="countdown"></p>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="myindex.html" aria-label="白瀬アシスタント首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">白瀬アシスタント</span>
+          <span class="brand-caption">出門時機儀表板</span>
+        </span>
+      </a>
+      <div class="topbar-location">
+        <span class="location-dot" aria-hidden="true"></span>
+        <span>台中・今日</span>
+      </div>
+    </header>
 
-  <div class="weather-now">
-    <div class="current-temp" id="current-temp">--°C</div>
-    <div class="current-extra" id="current-extra"></div>
-  </div>
-
-  <div class="weather-week" id="weather-week"></div>
-</div>
-
-<script>
-// ================= 背景切換 =================
-var currentImage = 1;
-var isMobile = window.innerWidth <= 768;
-
-var images = isMobile
-  ? ['background_mobile.png']
-  : ['background1.png', 'background2.png'];
-  
-function preloadImages(urls) {
-  urls.forEach(function(url) {
-    const img = new Image();
-    img.src = url;
-  });
-}
-
-function switchBackground() {
-  // 手機只有一張圖，不切換
-  if (images.length === 1) return;
-
-  if (Math.random() < 0.15) {
-    currentImage = currentImage === 1 ? 2 : 1;
-    document.body.style.backgroundImage =
-      'url(' + images[currentImage - 1] + ')';
-  }
-}
-
-// ================= 時鐘與倒數 =================
-const urlParams = new URLSearchParams(window.location.search);
-const offset = Number(urlParams.get('offset')) || 0;
-
-function refreshData() {
-  var ct = new Date();
-  var currentTime = ct.toTimeString().split(' ')[0];
-
-  var seconds = Math.floor(ct.getTime() / 1000) + offset;
-  var countdown = 180 - ((seconds % 180 + 180) % 180);
-
-  document.getElementById('time').innerText = currentTime;
-  document.getElementById('countdown').innerText = countdown;
-}
-
-setInterval(refreshData, 1000);
-setInterval(switchBackground, 60000);
-
-// ================= 天氣 =================
-function weatherCodeToIcon(code) {
-  if (code === 0) return "☀️";
-  if (code <= 3) return "⛅";
-  if (code <= 48) return "🌫️";
-  if (code <= 67) return "🌧️";
-  if (code <= 77) return "❄️";
-  if (code <= 82) return "🌦️";
-  if (code <= 99) return "⛈️";
-  return "🌡️";
-}
-
-function fetchWeather() {
-  const lat = 24.15;
-  const lon = 120.68;
-
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Taipei`;
-
-  fetch(url)
-    .then(res => res.json())
-    .then(data => {
-
-      // 今日
-      const currentTemp = Math.round(data.current_weather.temperature);
-      const todayMax = Math.round(data.daily.temperature_2m_max[0]);
-      const todayMin = Math.round(data.daily.temperature_2m_min[0]);
-      const icon = weatherCodeToIcon(data.current_weather.weathercode);
-
-      document.getElementById("current-temp").innerText =
-        currentTemp + "°C " + icon;
-
-      document.getElementById("current-extra").innerText =
-        "最高 " + todayMax + "° / 最低 " + todayMin + "°";
-
-      // 未來7天
-      const week = document.getElementById("weather-week");
-      let html = "";
-
-      for (let i = 0; i < 7; i++) {
-        const date = new Date(data.daily.time[i]);
-        const dayName = date.toLocaleDateString("zh-TW", { weekday: "short" });
-
-        html += `
-          <div class="day-item">
-            <div class="day-name">${dayName}</div>
-            <div class="day-icon">${weatherCodeToIcon(data.daily.weathercode[i])}</div>
-              <div class="day-temp">
-                <div class="temp-max">${Math.round(data.daily.temperature_2m_max[i])}°</div>
-                <div class="temp-min">${Math.round(data.daily.temperature_2m_min[i])}°</div>
-              </div>
+    <section class="dashboard" aria-label="出門資訊">
+      <section class="countdown-card" aria-labelledby="countdown-heading">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">FIRST INTERSECTION</p>
+            <h1 id="countdown-heading">第一個路口</h1>
           </div>
-        `;
-      }
+          <span class="signal-indicator">
+            <span class="signal-dot" aria-hidden="true"></span>
+            紅燈倒數
+          </span>
+        </div>
 
-      week.innerHTML = html;
-    })
-    .catch(err => console.error("Weather fetch error:", err));
-}
+        <div class="clock-block">
+          <span class="section-label">現在時間</span>
+          <p id="time" aria-label="現在時間"></p>
+        </div>
 
-// ================= 初始化 =================
-window.addEventListener('DOMContentLoaded', function() {
+        <div class="countdown-block">
+          <span class="section-label">預估剩餘時間</span>
+          <div class="countdown-display">
+            <p id="countdown" aria-label="紅燈倒數秒數"></p>
+            <span class="countdown-unit">秒</span>
+          </div>
+        </div>
 
-  // 先顯示文字資料
-  refreshData();
-  fetchWeather();
+        <p class="card-note">
+          <span class="note-mark" aria-hidden="true">i</span>
+          依固定週期估算，非即時號誌資訊
+        </p>
+        <span class="card-orbit orbit-one" aria-hidden="true"></span>
+        <span class="card-orbit orbit-two" aria-hidden="true"></span>
+      </section>
 
-  // 最後才放背景圖片
-  setTimeout(function() {
-    document.body.style.backgroundImage = 'url(' + images[0] + ')';
-    preloadImages(images);
-  }, 500);
+      <aside class="weather-card" aria-labelledby="weather-heading">
+        <div class="weather-card-heading">
+          <div>
+            <p class="eyebrow">WEATHER</p>
+            <h2 id="weather-heading">今日天氣</h2>
+          </div>
+          <span class="weather-spark" aria-hidden="true">✳</span>
+        </div>
 
-});
+        <div class="weather-now">
+          <p class="current-temp" id="current-temp">--°C</p>
+          <p class="current-extra" id="current-extra">載入今日天氣中…</p>
+        </div>
 
-</script>
+        <div class="weather-location">
+          <span class="location-pin" aria-hidden="true">
+            <span></span>
+          </span>
+          <span>台中市</span>
+          <span class="weather-location-divider" aria-hidden="true"></span>
+          <span class="weather-source">目前氣溫・今日高低溫</span>
+        </div>
+      </aside>
+    </section>
 
+    <footer class="page-footer">
+      <span>出門前，掌握剛剛好的時間</span>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <span>台中・台灣</span>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
 </body>
 </html>

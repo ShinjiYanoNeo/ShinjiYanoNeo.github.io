@@ -1,0 +1,586 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", "Noto Sans TC", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #f5f7fb;
+  background: #0a0f1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(52, 75, 120, 0.23), transparent 42%),
+    radial-gradient(ellipse at 100% 80%, rgba(116, 65, 47, 0.12), transparent 38%),
+    #0a0f1b;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: "";
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.character-art {
+  position: fixed;
+  z-index: 0;
+  right: max(0px, calc((100vw - 1500px) / 2));
+  bottom: -5vh;
+  width: auto;
+  height: min(96svh, 1180px);
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(to left, black 54%, transparent 100%);
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(1120px, 100%);
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 48px 44px 28px;
+}
+
+.topbar,
+.brand,
+.topbar-location,
+.card-heading,
+.signal-indicator,
+.countdown-display,
+.card-note,
+.weather-card-heading,
+.weather-location,
+.page-footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.brand {
+  gap: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.brand-mark span {
+  width: 5px;
+  height: 17px;
+  border-radius: 5px;
+  background: #ff7468;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 23px;
+  background: #ffbf69;
+}
+
+.brand-mark span:nth-child(3) {
+  height: 13px;
+  background: #78d6b0;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.brand-caption,
+.topbar-location {
+  color: #8490a4;
+  font-size: 12px;
+}
+
+.topbar-location {
+  gap: 9px;
+  letter-spacing: 0.08em;
+}
+
+.location-dot,
+.signal-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.location-dot {
+  background: #78d6b0;
+  box-shadow: 0 0 12px rgba(120, 214, 176, 0.65);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr);
+  gap: 18px;
+}
+
+.countdown-card,
+.weather-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 26px;
+  background: rgba(19, 26, 40, 0.76);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  isolation: isolate;
+}
+
+.countdown-card {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 36px 26px;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(239, 118, 77, 0.16), transparent 36%),
+    linear-gradient(140deg, rgba(31, 39, 57, 0.9), rgba(17, 23, 36, 0.85));
+}
+
+.card-heading,
+.weather-card-heading {
+  position: relative;
+  z-index: 1;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #8d9ab0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.signal-indicator {
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 123, 108, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 113, 97, 0.08);
+  color: #ff9a8f;
+  font-size: 12px;
+}
+
+.signal-dot {
+  background: #ff786b;
+  box-shadow: 0 0 12px rgba(255, 120, 107, 0.7);
+}
+
+.clock-block,
+.countdown-block,
+.card-note {
+  position: relative;
+  z-index: 1;
+}
+
+.clock-block {
+  margin-top: 30px;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #8995a8;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+#time {
+  margin: 0;
+  color: #e2e8f1;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(24px, 3vw, 34px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.11em;
+}
+
+.countdown-block {
+  margin-top: 14px;
+}
+
+.countdown-display {
+  align-items: baseline;
+  gap: 13px;
+}
+
+#countdown {
+  margin: 0 0 0 -7px;
+  background: linear-gradient(115deg, #ff866f 8%, #ffbd72 62%, #f5d28c);
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(112px, 15vw, 176px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.085em;
+  line-height: 0.92;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.countdown-unit {
+  color: #c1c8d4;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.card-note {
+  gap: 8px;
+  margin: 0;
+  color: #818da0;
+  font-size: 11px;
+}
+
+.note-mark {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(157, 170, 192, 0.5);
+  border-radius: 50%;
+  font-family: ui-serif, Georgia, serif;
+  font-size: 10px;
+  font-style: italic;
+}
+
+.card-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(255, 198, 129, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  top: 10%;
+  right: -112px;
+}
+
+.orbit-two {
+  top: 22%;
+  right: -65px;
+  width: 175px;
+  height: 175px;
+}
+
+.weather-card {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 28px 26px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(91, 139, 173, 0.15), transparent 44%),
+    linear-gradient(150deg, rgba(25, 34, 49, 0.88), rgba(15, 21, 33, 0.82));
+}
+
+.weather-spark {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(210, 224, 240, 0.12);
+  border-radius: 14px;
+  background: rgba(184, 209, 234, 0.07);
+  color: #b8d5ef;
+  font-size: 20px;
+}
+
+.weather-now {
+  margin: 36px 0;
+}
+
+.current-temp {
+  margin: 0 0 15px;
+  color: #f0f5fb;
+  font-size: clamp(38px, 5vw, 52px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.current-extra {
+  margin: 0;
+  color: #a7b3c4;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.weather-location {
+  gap: 9px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #d3dae5;
+  font-size: 12px;
+}
+
+.location-pin {
+  position: relative;
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8eabc4;
+  border-radius: 50%;
+}
+
+.location-pin span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9dc5e6;
+}
+
+.weather-location-divider,
+.footer-divider {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.weather-source {
+  color: #8390a3;
+  font-size: 11px;
+}
+
+.page-footer {
+  align-self: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  background: rgba(10, 15, 27, 0.62);
+  backdrop-filter: blur(8px);
+  color: #737f92;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.footer-divider {
+  height: 11px;
+}
+
+@media (max-width: 760px) {
+  .character-art {
+    right: -48px;
+    bottom: -8svh;
+    height: min(82svh, 700px);
+    opacity: 0.22;
+    filter: blur(7px);
+    mask-image: linear-gradient(to top, black 24%, rgba(0, 0, 0, 0.72) 68%, transparent 100%);
+  }
+
+  .page-shell {
+    justify-content: flex-start;
+    padding: 28px 20px 20px;
+  }
+
+  .topbar {
+    margin-bottom: 24px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .countdown-card {
+    min-height: 350px;
+    padding: 26px 25px 22px;
+    background:
+      radial-gradient(ellipse at 92% 10%, rgba(239, 118, 77, 0.16), transparent 36%),
+      linear-gradient(140deg, rgba(31, 39, 57, 0.94), rgba(17, 23, 36, 0.92));
+  }
+
+  .weather-card {
+    min-height: 235px;
+    padding: 24px 25px 20px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(91, 139, 173, 0.15), transparent 44%),
+      linear-gradient(150deg, rgba(25, 34, 49, 0.94), rgba(15, 21, 33, 0.92));
+  }
+
+  .weather-now {
+    margin: 23px 0;
+  }
+
+  .current-temp {
+    font-size: 42px;
+  }
+
+  .page-footer {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .character-art {
+    right: -72px;
+    opacity: 0.18;
+  }
+
+  .page-shell {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .countdown-card {
+    min-height: 330px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .signal-indicator {
+    gap: 6px;
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .countdown-unit {
+    font-size: 16px;
+  }
+
+  .weather-location {
+    gap: 7px;
+  }
+
+  .weather-source {
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  .page-shell {
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+
+  .topbar {
+    margin-bottom: 20px;
+  }
+
+  .countdown-card,
+  .weather-card {
+    min-height: 340px;
+  }
+
+  .countdown-card {
+    padding-top: 26px;
+  }
+
+  .weather-card {
+    padding-top: 26px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  .character-art {
+    right: -8vw;
+    opacity: 0.12;
+    filter: blur(8px);
+  }
+
+  .countdown-card,
+  .weather-card {
+    background-color: rgba(15, 21, 33, 0.94);
+  }
+}
+
+@media (min-width: 1100px) {
+  .page-shell {
+    width: min(1440px, 100%);
+    align-items: flex-start;
+    padding-right: clamp(32px, 4vw, 60px);
+    padding-left: clamp(32px, 4vw, 60px);
+  }
+
+  .topbar,
+  .dashboard,
+  .page-footer {
+    width: min(57%, 900px);
+  }
+
+  .dashboard {
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  }
+
+  .page-footer {
+    align-self: flex-start;
+  }
+
+  .character-art {
+    right: max(44px, calc((100vw - 1440px) / 2 + 44px));
+    bottom: 0;
+    height: min(86svh, 1120px);
+    opacity: 0.72;
+    mask-image: linear-gradient(to left, black 76%, transparent 100%);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .character-art {
+    right: 8px;
+  }
+}
